@@ -1,0 +1,33 @@
+.thumbnails-container {
+    height: 100vh;
+    display: flex;
+    padding: 0px 5rem;
+    position: relative;
+    width: max-content;
+    align-items: center;
+    background-color: bisque;
+
+    > .thumbnails {
+        gap: 12px;
+        display: flex;
+        position: relative;
+        flex-direction: row;
+
+        > .thumbnail {
+            flex-shrink: 0;
+            width: 800px;
+            height: 500px;
+            background-color: red;
+            border-radius: 4px;
+        }
+    }
+}
+
+.scroll-container {
+    position: sticky;
+    top: 0;
+    left: 0;
+    right: 0;
+    will-change: transform;
+    overflow-x: hidden;
+}

@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+body {
+    @apply m-0;
+    font-family:
+        -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+        "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
+        sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overscroll-behavior: none;
+    -ms-overflow-style: none;
+}
+
+:root {
+    --primary: #dc6e7c;
+    --background: #fcfcfc;
+    --secondary: #654eb0;
+}
+
+@theme inline {
+    --color-primary: var(--primary);
+    --color-background: var(--background);
+    --color-secondary: var(--secondary);
+}
+
+code {
+    font-family:
+        source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+}
+
+button {
+    cursor: pointer;
+}
+
+.masonry-item {
+    display: inline-block;
+    width: 100%;
+    margin-bottom: 0.5rem;
+    break-inside: avoid;
+}
