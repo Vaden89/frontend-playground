@@ -1,4 +1,4 @@
-import { Grid3x3, Maximize2, MoveHorizontal } from "lucide-react";
+import { Grid3x3, Maximize2, MoveHorizontal, Phone } from "lucide-react";
 
 export const showcase = [
   {
@@ -49,6 +49,46 @@ export const showcase = [
         <div className="bg-white/80 rounded-lg w-full aspect-video  masonry-item" />
         <div className="bg-white/80 rounded-lg w-full aspect-video  masonry-item" />
         <div className="bg-white/80 rounded-lg h-32 masonry-item" />
+      </div>
+    ),
+  },
+  {
+    title: "Number Form",
+    description:
+      "International phone number input with animated country selector dropdown, live search, and flag previews.",
+    to: "/number-form",
+    icon: Phone,
+    gradient: "bg-gradient-to-br from-amber-400 to-orange-500",
+    preview: (
+      <div className="h-full flex items-center justify-center p-6">
+        <div className="w-full max-w-[260px] flex flex-col gap-3">
+          <div className="flex items-center gap-2">
+            <div className="w-12 h-10 bg-white/90 rounded-lg flex items-center justify-center text-lg shadow-sm">
+              🇳🇬
+            </div>
+            <div className="flex-1 h-10 bg-white/80 rounded-lg shadow-sm flex items-center px-3">
+              <span className="text-gray-500 text-sm">+234</span>
+              <div className="ml-2 w-16 h-1 bg-gray-300 rounded" />
+            </div>
+          </div>
+          <div className="bg-white/70 rounded-lg shadow-sm p-2 space-y-1.5">
+            <div className="flex items-center gap-2 px-2 py-1 bg-amber-100/60 rounded">
+              <span className="text-xs">🇬🇭</span>
+              <div className="w-12 h-1 bg-gray-300 rounded" />
+              <div className="ml-auto w-6 h-1 bg-gray-300 rounded" />
+            </div>
+            <div className="flex items-center gap-2 px-2 py-1 rounded">
+              <span className="text-xs">🇰🇪</span>
+              <div className="w-16 h-1 bg-gray-300 rounded" />
+              <div className="ml-auto w-6 h-1 bg-gray-300 rounded" />
+            </div>
+            <div className="flex items-center gap-2 px-2 py-1 rounded">
+              <span className="text-xs">🇿🇦</span>
+              <div className="w-14 h-1 bg-gray-300 rounded" />
+              <div className="ml-auto w-6 h-1 bg-gray-300 rounded" />
+            </div>
+          </div>
+        </div>
       </div>
     ),
   },

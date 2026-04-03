@@ -39,3 +39,12 @@ button {
     margin-bottom: 0.5rem;
     break-inside: avoid;
 }
+
+.hide-scroll {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.hide-scroll::-webkit-scrollbar {
+    display: none;
+}

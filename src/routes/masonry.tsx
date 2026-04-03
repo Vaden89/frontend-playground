@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import MasonryCss from "../styles/masonry.css?url";
-import { Navigation } from "../components/Navbar";
+import { Navbar } from "../components/Navbar";
 
 export const Route = createFileRoute("/masonry")({
   loader: async () => {
@@ -23,7 +23,7 @@ function RouteComponent() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <Navigation />
+      <Navbar />
       <div className="pt-20 px-6">
         <div className="max-w-7xl mx-auto py-8">
           <h1 className="text-4xl font-bold text-gray-900 mb-3">

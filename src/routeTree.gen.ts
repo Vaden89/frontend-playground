@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SliderRouteImport } from './routes/slider'
+import { Route as NumberFormRouteImport } from './routes/number-form'
 import { Route as MasonryRouteImport } from './routes/masonry'
 import { Route as HorizontalScrollRouteImport } from './routes/horizontal-scroll'
 import { Route as IndexRouteImport } from './routes/index'
@@ -17,6 +18,11 @@ import { Route as IndexRouteImport } from './routes/index'
 const SliderRoute = SliderRouteImport.update({
   id: '/slider',
   path: '/slider',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NumberFormRoute = NumberFormRouteImport.update({
+  id: '/number-form',
+  path: '/number-form',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MasonryRoute = MasonryRouteImport.update({
@@ -39,12 +45,14 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/horizontal-scroll': typeof HorizontalScrollRoute
   '/masonry': typeof MasonryRoute
+  '/number-form': typeof NumberFormRoute
   '/slider': typeof SliderRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/horizontal-scroll': typeof HorizontalScrollRoute
   '/masonry': typeof MasonryRoute
+  '/number-form': typeof NumberFormRoute
   '/slider': typeof SliderRoute
 }
 export interface FileRoutesById {
@@ -52,20 +60,33 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/horizontal-scroll': typeof HorizontalScrollRoute
   '/masonry': typeof MasonryRoute
+  '/number-form': typeof NumberFormRoute
   '/slider': typeof SliderRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/horizontal-scroll' | '/masonry' | '/slider'
+  fullPaths:
+    | '/'
+    | '/horizontal-scroll'
+    | '/masonry'
+    | '/number-form'
+    | '/slider'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/horizontal-scroll' | '/masonry' | '/slider'
-  id: '__root__' | '/' | '/horizontal-scroll' | '/masonry' | '/slider'
+  to: '/' | '/horizontal-scroll' | '/masonry' | '/number-form' | '/slider'
+  id:
+    | '__root__'
+    | '/'
+    | '/horizontal-scroll'
+    | '/masonry'
+    | '/number-form'
+    | '/slider'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   HorizontalScrollRoute: typeof HorizontalScrollRoute
   MasonryRoute: typeof MasonryRoute
+  NumberFormRoute: typeof NumberFormRoute
   SliderRoute: typeof SliderRoute
 }
 
@@ -76,6 +97,13 @@ declare module '@tanstack/react-router' {
       path: '/slider'
       fullPath: '/slider'
       preLoaderRoute: typeof SliderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/number-form': {
+      id: '/number-form'
+      path: '/number-form'
+      fullPath: '/number-form'
+      preLoaderRoute: typeof NumberFormRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/masonry': {
@@ -106,6 +134,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   HorizontalScrollRoute: HorizontalScrollRoute,
   MasonryRoute: MasonryRoute,
+  NumberFormRoute: NumberFormRoute,
   SliderRoute: SliderRoute,
 }
 export const routeTree = rootRouteImport

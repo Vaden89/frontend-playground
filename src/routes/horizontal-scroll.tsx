@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { motion, useScroll, useSpring, useTransform } from "motion/react";
 import { createFileRoute } from "@tanstack/react-router";
 import HorizontalScrollCss from "../styles/horizontal-scroll.css?url";
-import { Navigation } from "../components/Navbar";
+import { Navbar } from "../components/Navbar";
 
 export const Route = createFileRoute("/horizontal-scroll")({
   component: RouteComponent,
@@ -19,7 +19,7 @@ export const Route = createFileRoute("/horizontal-scroll")({
 function RouteComponent() {
   return (
     <div className="w-full flex flex-col wrapper">
-      <Navigation />
+      <Navbar />
       <div className="w-full h-dvh bg-pink-500" />
       <HorizontalScrollSection />
       <div className="w-full h-dvh bg-black" />
